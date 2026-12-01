@@ -223,6 +223,11 @@ def main():
         text = f"{text}\n{a.ticket_url}"
 
     kwargs = dict(channel=channel, text=text, blocks=blocks, username=username)
+    # Optional legacy attachments (e.g. 6sense's link-preview cards under a
+    # reply). Bot posts never live-unfurl, so previews are baked into the
+    # example as attachments.
+    if ex.get("attachments"):
+        kwargs["attachments"] = ex["attachments"]
     if a.ticket_url or is_jira:
         kwargs["unfurl_links"] = True
         kwargs["unfurl_media"] = True
