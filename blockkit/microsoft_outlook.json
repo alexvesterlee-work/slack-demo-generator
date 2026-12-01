@@ -1,0 +1,65 @@
+{
+  "app": "Microsoft Outlook",
+  "fake_bot_id": "Microsoft Outlook",
+  "notes": "Microsoft Outlook calendar event card — user-approved layout (2026-11-30, #amer-sales-team SKO invite). Use instead of Google Calendar for Microsoft-stack customers. Bold linked event title with :calendar:, date/time line, location · organizer line, Accept (primary) / Tentative / Decline buttons, context footer with invitee count. Logo key microsoft_outlook.",
+  "examples": [
+    {
+      "name": "sales_kickoff_event",
+      "when": "Company/team event invite in a team channel (SKO, QBR, offsite, all-hands).",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": ":calendar:  *<https://outlook.office.com/calendar|FY27 Sales Kickoff (SKO): AMER>*\nTue, Jan 12 – Thu, Jan 14, 2027 · All day\nAria Resort, Las Vegas · Organizer: Greg Executive"
+          }
+        },
+        {
+          "type": "actions",
+          "elements": [
+            {
+              "type": "button",
+              "text": {
+                "type": "plain_text",
+                "text": "Accept",
+                "emoji": true
+              },
+              "url": "https://outlook.office.com/calendar",
+              "action_id": "a0",
+              "style": "primary"
+            },
+            {
+              "type": "button",
+              "text": {
+                "type": "plain_text",
+                "text": "Tentative",
+                "emoji": true
+              },
+              "url": "https://outlook.office.com/calendar",
+              "action_id": "a1"
+            },
+            {
+              "type": "button",
+              "text": {
+                "type": "plain_text",
+                "text": "Decline",
+                "emoji": true
+              },
+              "url": "https://outlook.office.com/calendar",
+              "action_id": "a2"
+            }
+          ]
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "mrkdwn",
+              "text": "Microsoft Outlook · Invited: AMER Sales (64)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
