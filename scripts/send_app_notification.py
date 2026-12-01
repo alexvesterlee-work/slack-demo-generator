@@ -41,7 +41,7 @@ from slack_sdk.errors import SlackApiError
 # raw.githubusercontent. Defaults to this toolkit's own repo, so real logos work
 # out of the box; set DEMO_ASSETS_REPO / DEMO_ASSETS_BRANCH to use your own.
 # push_logos.py / push_blockkit.py publish into the same repo.
-_ASSETS_REPO = os.environ.get("DEMO_ASSETS_REPO", "alexvesterlee/slack-demo-generator")
+_ASSETS_REPO = os.environ.get("DEMO_ASSETS_REPO", "alexvesterlee-work/slack-demo-generator")
 _ASSETS_BRANCH = os.environ.get("DEMO_ASSETS_BRANCH", "toolkit")
 _ASSETS_RAW = f"https://raw.githubusercontent.com/{_ASSETS_REPO}/{_ASSETS_BRANCH}"
 
