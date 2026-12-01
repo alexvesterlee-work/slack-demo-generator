@@ -1,0 +1,216 @@
+{
+  "app": "6sense",
+  "fake_bot_id": "6sense",
+  "notes": "6sense for Slack account-intelligence alerts, modeled on live 6sense posts (2026-11-30). Plain mrkdwn sections (NO header blocks, NO field grids). Pattern = a segment digest PARENT post ('The Segment … has N accounts with significant intent or engagement activity over the past two days') with one THREAD REPLY per account ('<Account> has recent web visits.' / '<Account> is a new top account.'). Lists use '>' quote bars with '(count) item' lines; section titles are '*Bold Title* (N Visitors)'. Buttons: 'View in 6sense' (+ 'View in Salesforce'). Link previews under a reply are legacy `attachments` (grey bar, site name, linked title, description) because bot posts never live-unfurl — send them with the example's `attachments`. Badge icons for new_top_account live in logos/sixsense_badge_*.png. Swap acme.com for the seller's website and the accounts/people for the demo story. Good for AMER/segment sales channels as a team-level digest, or SDR/AE channels.",
+  "examples": [
+    {
+      "name": "segment_hot_accounts_digest",
+      "when": "Thread PARENT. Daily/weekly digest for a segment; post account replies (account_recent_web_visits*, new_top_account) under it with --thread-ts.",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "The Segment *AMER Enterprise Target Accounts visited acme.com last 7 days* has 6 accounts with significant intent or engagement activity over the past two days. Prioritize your next followup based on those accounts' activities below."
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "View all Hot Accounts on Dashboards on Salesforce <https://acme.lightning.force.com/lightning/o/Account/list|Lightning> or <https://acme.lightning.force.com/lightning/o/Account/list|Classic>."
+          }
+        }
+      ]
+    },
+    {
+      "name": "account_recent_web_visits",
+      "when": "Thread REPLY under the digest: full account card with people engaged, top pages and keywords + a link preview.",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Northwind Traders* has *recent web visits*.\n<https://www.northwindtraders.com|northwindtraders.com> | United States"
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Recent People Engaged* (Most Activities)\n>*Maria Anders*  Marketing Operations Manager\n>*Thomas Hardy*  Director, Marketing Operations and Analytics"
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Top Pages Visited* (5 Visitors)\n>(2) <https://www.acme.com/pricing|https://www.acme.com/pricing>\n>(2) <https://www.acme.com/platform/ai-agents|https://www.acme.com/platform/ai-agents>\n>(1) <https://www.acme.com/customers|https://www.acme.com/customers>"
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Top Keywords* (2 Activities)\n>(1) ai agents for customer service\n>(1) contact center automation"
+          }
+        },
+        {
+          "type": "actions",
+          "elements": [
+            {
+              "type": "button",
+              "text": {
+                "type": "plain_text",
+                "text": "View in 6sense",
+                "emoji": true
+              },
+              "url": "https://abm.6sense.com/accounts",
+              "action_id": "sixsense_view"
+            }
+          ]
+        }
+      ],
+      "attachments": [
+        {
+          "color": "#DDDDDD",
+          "author_name": "Acme",
+          "title": "Acme Pricing | Plans for Every Team",
+          "title_link": "https://www.acme.com/pricing",
+          "text": "Compare Acme plans and find the right fit for your business. Start a free trial or talk to sales.",
+          "fallback": "Acme Pricing | Plans for Every Team"
+        }
+      ]
+    },
+    {
+      "name": "account_recent_web_visits_pages_only",
+      "when": "Thread REPLY: lighter account card (pages only) for accounts with no identified people yet.",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Globex Corporation* has *recent web visits*.\n<https://www.globex.com|globex.com> | United States"
+          }
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Top Pages Visited* (3 Visitors)\n>(1) <https://www.acme.com/platform/ai-agents|https://www.acme.com/platform/ai-agents>\n>(1) <https://www.acme.com/resources/guide-to-ai-in-customer-service|https://www.acme.com/resources/guide-to-ai-in-customer-service>\n>(1) <https://www.acme.com/compare|https://www.acme.com/compare>"
+          }
+        },
+        {
+          "type": "actions",
+          "elements": [
+            {
+              "type": "button",
+              "text": {
+                "type": "plain_text",
+                "text": "View in 6sense",
+                "emoji": true
+              },
+              "url": "https://abm.6sense.com/accounts",
+              "action_id": "sixsense_view"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "new_top_account",
+      "when": "Thread REPLY or standalone: account newly entered the top/hot list. Badges = buying stage (6QA), hot-account flag, recommended action. Two link previews.",
+      "blocks": [
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Initech* is a *new top account*.\n<https://www.initech.com|initech.com> | United States"
+          }
+        },
+        {
+          "type": "context",
+          "elements": [
+            {
+              "type": "image",
+              "image_url": "https://raw.githubusercontent.com/alexvesterlee-work/slack-demo-generator/toolkit/logos/sixsense_badge_6qa.png",
+              "alt_text": "6QA"
+            },
+            {
+              "type": "mrkdwn",
+              "text": "6QA   |"
+            },
+            {
+              "type": "image",
+              "image_url": "https://raw.githubusercontent.com/alexvesterlee-work/slack-demo-generator/toolkit/logos/sixsense_badge_hot.png",
+              "alt_text": "New Hot Account"
+            },
+            {
+              "type": "mrkdwn",
+              "text": "New Hot Account   |"
+            },
+            {
+              "type": "image",
+              "image_url": "https://raw.githubusercontent.com/alexvesterlee-work/slack-demo-generator/toolkit/logos/sixsense_badge_engagement.png",
+              "alt_text": "Maintain Engagement"
+            },
+            {
+              "type": "mrkdwn",
+              "text": "Maintain Engagement"
+            }
+          ]
+        },
+        {
+          "type": "section",
+          "text": {
+            "type": "mrkdwn",
+            "text": "*Top Pages Visited* (5 Visitors)\n>(2) <https://www.acme.com/|https://www.acme.com/>\n>(1) <https://www.acme.com/platform/pipeline-forecast/|https://www.acme.com/platform/pipeline-forecast/>\n>(1) <https://community.acme.com/home/entry/signin|https://community.acme.com/home/entry/signin>"
+          }
+        },
+        {
+          "type": "actions",
+          "elements": [
+            {
+              "type": "button",
+              "text": {
+                "type": "plain_text",
+                "text": "View in 6sense",
+                "emoji": true
+              },
+              "url": "https://abm.6sense.com/accounts",
+              "action_id": "sixsense_view"
+            },
+            {
+              "type": "button",
+              "text": {
+                "type": "plain_text",
+                "text": "View in Salesforce",
+                "emoji": true
+              },
+              "url": "https://acme.lightning.force.com/lightning/o/Account/list",
+              "action_id": "sixsense_extra_0"
+            }
+          ]
+        }
+      ],
+      "attachments": [
+        {
+          "color": "#DDDDDD",
+          "author_name": "Acme",
+          "title": "The Best Pipeline Forecasting Tool | Acme",
+          "title_link": "https://www.acme.com/platform/pipeline-forecast/",
+          "text": "Build accurate pipeline forecasts for your sales and marketing teams with Acme's Pipeline Intelligence.",
+          "fallback": "The Best Pipeline Forecasting Tool | Acme"
+        },
+        {
+          "color": "#DDDDDD",
+          "author_name": "Acme Community",
+          "title": "Sign In",
+          "title_link": "https://community.acme.com/home/entry/signin",
+          "text": "Acme Community is the home for sales, marketing and operations pros to share best practices.",
+          "fallback": "Sign In"
+        }
+      ]
+    }
+  ]
+}
