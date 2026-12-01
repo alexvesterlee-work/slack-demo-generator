@@ -1,7 +1,7 @@
 {
   "app": "Pipeline Inspection Reminder",
   "fake_bot_id": "Pipeline Inspection Reminder",
-  "notes": "Slack Workflow Builder-style scheduled reminder (2026-11-30, #amer-sales-team). Posts as the workflow's name with a green lightning-bolt icon (logos/workflow_reminder.png). Rename via --username for other reminders (forecast submission, QBR prep). Links to a Slackbot skill doc; post the same link as a persona thread reply (reply_broadcast) if you need a live doc unfurl.",
+  "notes": "Slack Workflow Builder-style scheduled reminder (2026-11-30, #amer-sales-team). Body only: no buttons, no 'Sent by a workflow…' footer (user preference 2026-11-30). Posts as the workflow's name with a green lightning-bolt icon (logos/workflow_reminder.png). Rename via --username for other reminders (forecast submission, QBR prep). Links to a Slackbot skill doc; post the same link as a persona thread reply (reply_broadcast) if you need a live doc unfurl.",
   "examples": [
     {
       "name": "pipeline_inspection",
@@ -20,41 +20,6 @@
             "type": "mrkdwn",
             "text": "Use the *<https://slack-demo-13583.enterprise.slack.com/docs/T0810G23XPZ/F0BHNR2U4J0|Pipeline Inspection skill>* in Slackbot to run it in a couple of minutes."
           }
-        },
-        {
-          "type": "actions",
-          "elements": [
-            {
-              "type": "button",
-              "text": {
-                "type": "plain_text",
-                "text": "Open the skill",
-                "emoji": true
-              },
-              "url": "https://slack-demo-13583.enterprise.slack.com/docs/T0810G23XPZ/F0BHNR2U4J0",
-              "style": "primary",
-              "action_id": "wf_open_skill"
-            },
-            {
-              "type": "button",
-              "text": {
-                "type": "plain_text",
-                "text": "Mark as done ✅",
-                "emoji": true
-              },
-              "action_id": "wf_done",
-              "value": "done"
-            }
-          ]
-        },
-        {
-          "type": "context",
-          "elements": [
-            {
-              "type": "mrkdwn",
-              "text": "Sent by a workflow from Alaia Merz · Every Monday at 9:00 AM ET"
-            }
-          ]
         }
       ]
     }
