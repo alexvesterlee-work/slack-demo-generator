@@ -133,8 +133,8 @@ def inject_ticket_url(blocks: list, url: str) -> list:
 
 
 def resolve_channel(ref: str) -> str:
-    """Accept a channel id (C.../G...) as-is, else resolve a name via channel_admin."""
-    if ref[:1] in "CG" and ref[1:2].isalnum() and " " not in ref:
+    """Accept a channel/DM id (C.../G.../D...) as-is, else resolve a name via channel_admin."""
+    if ref[:1] in "CGD" and ref[1:2].isalnum() and " " not in ref:
         return ref
     try:
         import channel_admin
